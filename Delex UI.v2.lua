@@ -103,14 +103,36 @@ local Tabs = { Dashboard = Dashboard }
 
 Window:AddSection()
 
-for _, tabConfig in ipairs(MiddleTabs) do
+local MiddleTabCount = 0
+local function AddMiddleTab(tabConfig)
     local title = tabConfig.Title
     assert(title ~= "Dashboard" and title ~= "Setting", "Dashboard and Setting are reserved tab names")
     assert(Tabs[title] == nil, "Duplicate tab title: " .. title)
-    Tabs[title] = Window:AddTab(tabConfig)
+    local tab = Window:AddTab(tabConfig)
+    Tabs[title] = tab
+    MiddleTabCount = MiddleTabCount + 1
+    return tab
 end
 
-if #MiddleTabs > 0 then
+for _, tabConfig in ipairs(MiddleTabs) do
+    AddMiddleTab(tabConfig)
+end
+
+-- External loaders add tabs here before Setting is created.
+-- Call addTab during AddTabs, before returning from the callback.
+if type(DisplayConfig.AddTabs) == "function" then
+    local acceptingTabs = true
+    local success, message = pcall(DisplayConfig.AddTabs, function(tabConfig)
+        assert(acceptingTabs, "AddTabs has already finished")
+        return AddMiddleTab(tabConfig)
+    end)
+    acceptingTabs = false
+    if not success then
+        warn("Delex Hub: AddTabs failed: " .. tostring(message))
+    end
+end
+
+if MiddleTabCount > 0 then
     Window:AddSection()
 end
 
