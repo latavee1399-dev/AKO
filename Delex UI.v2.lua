@@ -154,23 +154,33 @@ Dashboard:AddGameCard({
     },
 })
 
-local Hero = Dashboard:AddHero({ Title = "Current run" })
-Hero:Set({ main = "Wave 4", sub = "Shibuya", badge = "ACTIVE", badgeColor = UI.Colors.Good })
-Hero:SetBar(1, "Health", 82, UI.Colors.Good)
+-- ConfigureDashboard replaces the demo cards. Stat Tiles and Map stay above it.
+if type(DisplayConfig.ConfigureDashboard) == "function" then
+    local success, message = pcall(DisplayConfig.ConfigureDashboard, Dashboard, UI)
+    if not success then
+        warn("Delex Hub: ConfigureDashboard failed: " .. tostring(message))
+    end
+else
+    local Hero = Dashboard:AddHero({ Title = "Current run" })
+    Hero:Set({ main = "Wave 4", sub = "Shibuya", badge = "ACTIVE", badgeColor = UI.Colors.Good })
+    Hero:SetBar(1, "Health", 82, UI.Colors.Good)
 
-local Stats = Dashboard:AddStats({ { "fps", "Framerate" } })
-Stats:Set("fps", 60, "Smooth", UI.Colors.Good)
+    local Stats = Dashboard:AddStats({ { "fps", "Framerate" } })
+    Stats:Set("fps", 60, "Smooth", UI.Colors.Good)
 
-local Graph = Dashboard:AddGraph({ Title = "Frame rate", Points = 40, Max = 60 })
-Graph:Push(UI.FPS, UI.FPS .. " FPS")
+    local Graph = Dashboard:AddGraph({ Title = "Frame rate", Points = 40, Max = 60 })
+    Graph:Push(UI.FPS, UI.FPS .. " FPS")
 
-Dashboard:AddSection("Quick actions")
-Dashboard:AddActions({
-    { Title = "Auto Farm", Bind = "AutoFarm", OnText = "On - farming", OffText = "Off" },
-    { Title = "Retry", Description = "On the end screen", ButtonText = "Go", Callback = retry },
-})
+    Dashboard:AddSection("Quick actions")
+    Dashboard:AddActions({
+        { Title = "Auto Farm", Bind = "AutoFarm", OnText = "On - farming", OffText = "Off" },
+        { Title = "Retry", Description = "On the end screen", ButtonText = "Go", Callback = retry },
+    })
 
--- SETTINGS
+    --
+end
+
+SETTINGS
 
 
 
@@ -331,7 +341,7 @@ UI:LoadConfig("config")
 
 task.spawn(function()
     while not UI.Unloaded do
-        if UI.Options.AutoFarm.Value then
+        if UI.Options.AutoFarm and UI.Options.AutoFarm.Value then
             print("farming...")
         end
         task.wait(1)
