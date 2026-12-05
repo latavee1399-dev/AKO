@@ -101,11 +101,17 @@ local MiddleTabs = {}
 local Dashboard = Window:AddTab({ Title = "Dashboard", Icon = "chart" })
 local Tabs = { Dashboard = Dashboard }
 
+Window:AddSection()
+
 for _, tabConfig in ipairs(MiddleTabs) do
     local title = tabConfig.Title
     assert(title ~= "Dashboard" and title ~= "Setting", "Dashboard and Setting are reserved tab names")
     assert(Tabs[title] == nil, "Duplicate tab title: " .. title)
     Tabs[title] = Window:AddTab(tabConfig)
+end
+
+if #MiddleTabs > 0 then
+    Window:AddSection()
 end
 
 local Setting = Window:AddTab({
