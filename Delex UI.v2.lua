@@ -180,7 +180,7 @@ else
     --
 end
 
-SETTINGS
+-- (SETTINGS marker removed: it was a bare identifier on line 183, not a comment)
 
 
 
