@@ -25,7 +25,7 @@ local TeleportService = cloneref(game:GetService("TeleportService"))
 local HttpService = cloneref(game:GetService("HttpService"))
 local LocalPlayer = Players.LocalPlayer or Players.PlayerAdded:Wait()
 
-local UI = loadstring(game:HttpGet("https://raw.githubusercontent.com/ZeroHubX2/TEST1/refs/heads/main/Test%2011"))()
+local UI = loadstring(game:HttpGet("https://raw.githubusercontent.com/latavee1399-dev/Zero-UI/refs/heads/main/Zero_X_Delex.lua"))()
 
 -- FUNCTIONS
 
